@@ -9,19 +9,106 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-  :root { --accent: #1f6feb; --warn: #d1453b; --gray: #8a919c; --bg: #f5f6f8; --card: #ffffff; --ink: #1d2330; --sub: #5b6472; }
+  /* 9-④ 포스터(식당 입구) 스타일 — 배경 · 글자 · 강조(주황) · 경고 4색만 */
+  :root { --accent: #e8650a; --warn: #a3151b; --gray: rgba(28,25,23,0.5); --bg: #fff8ee; --ink: #1c1917;
+          --sub: rgba(28,25,23,0.72); --line: rgba(28,25,23,0.16); --tint: rgba(28,25,23,0.06); }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--ink);
          word-break: keep-all; overflow-wrap: break-word; font-size: 16px; line-height: 1.6; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
-  header.top { padding: 8px 0 20px; border-bottom: 3px solid var(--accent); margin-bottom: 28px; }
-  header.top h1 { margin: 0 0 6px; font-size: 30px; font-weight: 700; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 56px; }
+
+  /* 머리 — 제목을 크게 */
+  header.top { text-align: center; padding: 12px 0 22px; border-bottom: 8px solid var(--accent); margin-bottom: 32px; }
+  header.top h1 { margin: 0 0 8px; font-size: clamp(44px, 11vw, 84px); font-weight: 700; line-height: 1.1; letter-spacing: -1px; }
   header.top p { margin: 0; color: var(--sub); font-size: 15px; }
-  section h2 { font-size: 22px; margin: 0 0 6px; }
-  section .lead { color: var(--sub); margin: 0 0 16px; font-size: 15px; }
+
+  section { margin-bottom: 48px; }
+  section h2 { font-size: clamp(28px, 6vw, 40px); margin: 0 0 8px; line-height: 1.2; }
+  section .lead { color: var(--sub); margin: 0 0 18px; font-size: 15px; }
+
+  /* 이번 주 점심 예보 — 포스터 한가운데 */
+  #next-week { text-align: center; }
+  .kicker { display: inline-block; margin: 0 0 10px; padding: 4px 16px; border: 2px solid var(--ink); border-radius: 999px;
+            font-size: 16px; font-weight: 700; }
+  .poster-title { font-size: clamp(56px, 16vw, 120px) !important; font-weight: 700; line-height: 1.02 !important;
+                  letter-spacing: -2px; margin: 0 0 14px !important; color: var(--accent); }
+  .week { display: flex; flex-direction: column; gap: 0; border-top: 4px solid var(--ink); text-align: left; }
+  .day { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "when big" "prep prep" "chips chips" "cmt cmt";
+         gap: 4px 16px; align-items: center; padding: 16px 4px; border-bottom: 2px solid var(--ink); }
+  @media (min-width: 640px) {
+    .day { grid-template-columns: 150px 1fr auto; grid-template-areas: "when big prep" "chips chips chips" "cmt cmt cmt"; }
+  }
+  .day.top { background: rgba(232,101,10,0.10); }
+  .day-when { grid-area: when; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .dwd { font-size: 40px; font-weight: 700; line-height: 1; }
+  .ddate { font-size: 16px; color: var(--sub); font-weight: 500; }
+  .mark { font-size: 14px; font-weight: 700; padding: 1px 10px; border-radius: 999px; color: #fff; background: var(--gray); margin-top: 4px; }
+  .mark.top { background: var(--accent); }
+  .dbig { grid-area: big; font-size: clamp(56px, 15vw, 96px); font-weight: 700; line-height: 1; text-align: right; }
+  .dbig small { font-size: 0.35em; margin-left: 4px; font-weight: 700; }
+  .day.top .dbig { color: var(--accent); }
+  .day-prep { grid-area: prep; text-align: right; }
+  .dprep { font-size: 20px; font-weight: 700; color: var(--accent); }
+  .dformula { font-size: 14px; color: var(--sub); }
+  .chips { grid-area: chips; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 14px; padding: 1px 12px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 500; }
+  .dcomment { grid-area: cmt; margin: 2px 0 0; font-size: 15px; color: var(--sub); }
+
+  /* 아침 브리핑 */
+  .brief-box { border: 2px solid var(--ink); border-radius: 4px; padding: 16px 18px; background: var(--bg); }
+  .brief-box p { margin: 0 0 10px; font-size: 16px; }
+  .tbl-wrap { max-width: 100%; overflow-x: auto; margin-top: 6px; }
+  .brief-tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .brief-tbl th, .brief-tbl td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  .brief-tbl th { border-bottom: 2px solid var(--ink); font-size: 14px; }
+  .brief-tbl td.num { text-align: right; }
+  .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  #copy-btn { font-family: inherit; font-size: 17px; font-weight: 700; color: #fff; background: var(--accent);
+              border: 0; border-radius: 999px; padding: 10px 24px; cursor: pointer; }
+  #copy-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  #copy-status { font-size: 15px; color: var(--sub); }
+  @media (max-width: 420px) { .brief-tbl { font-size: 14px; } .brief-tbl th, .brief-tbl td { padding: 6px 3px; } }
+
+  .daily-head { font-size: 22px; margin: 28px 0 4px; }
+  .daily-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .daily { border: 2px solid var(--ink); border-radius: 4px; padding: 14px 16px; min-width: 0; }
+  .daily h4 { margin: 0 0 8px; font-size: 18px; color: var(--accent); }
+  .daily-box p { margin: 0 0 8px; font-size: 15px; }
+  .daily-btn { font-family: inherit; font-size: 15px; font-weight: 700; color: var(--ink); background: var(--bg);
+               border: 2px solid var(--accent); border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+  .daily-btn:hover { background: var(--accent); color: #fff; }
+  .daily-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .copy-status { font-size: 15px; color: var(--sub); }
+  @media (max-width: 420px) { .daily-grid { grid-template-columns: 1fr; } }
+
+  /* '만약에' 시뮬레이터 */
+  .sim { display: grid; grid-template-columns: 1fr; gap: 16px; border: 2px solid var(--ink); border-radius: 4px; padding: 16px; }
+  @media (min-width: 720px) { .sim { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+  .sim-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .fld { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .fld span { font-size: 14px; font-weight: 700; }
+  .fld select, .fld input { font-family: inherit; font-size: 16px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 4px;
+                             background: var(--bg); color: var(--ink); width: 100%; min-width: 0; }
+  .fld select:focus-visible, .fld input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  .sim-out { text-align: center; }
+  .sim-big { font-size: clamp(30px, 8vw, 44px); font-weight: 700; line-height: 1.2; }
+  #sim-n { color: var(--accent); font-size: 1.4em; }
+  .sim-diff { margin: 8px 0 0; font-size: 17px; font-weight: 500; }
+  .sim-check { margin: 6px 0 0; font-size: 14px; color: var(--sub); min-height: 1em; }
+  .sim-note { font-size: 15px; font-weight: 700; color: var(--warn); margin: 0 0 10px; }
+  .sim-days { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .sim-days-label { font-size: 15px; font-weight: 700; margin-right: 4px; }
+  .day-btn { font-family: inherit; font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+             border: 2px solid var(--accent); background: var(--bg); color: var(--ink); }
+  .day-btn:hover, .day-btn.on { background: var(--accent); color: #fff; }
+  .day-btn.ghost { border-color: var(--ink); }
+  .day-btn.ghost:hover { background: var(--ink); }
+  .day-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* 나머지 구역 카드 */
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border-radius: 12px; padding: 18px; border: 1px solid #e3e6eb; min-width: 0; }
+  .card { background: var(--bg); border-radius: 4px; padding: 18px; border: 2px solid var(--ink); min-width: 0; }
   .card.wide { grid-column: 1 / -1; }
   .card.extra { border-style: dashed; }
   .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -30,15 +117,49 @@
   .badge.ok { background: var(--accent); }
   .badge.half { background: var(--gray); }
   .badge.no { background: var(--warn); }
-  .card h3 { margin: 8px 0 6px; font-size: 18px; }
-  blockquote { margin: 0 0 10px; padding: 6px 12px; border-left: 3px solid #d6dae0; color: var(--sub); font-size: 15px; }
+  .card h3 { margin: 8px 0 6px; font-size: 19px; }
+  blockquote { margin: 0 0 10px; padding: 6px 12px; border-left: 4px solid var(--accent); color: var(--sub); font-size: 15px; }
   .nums { margin: 0 0 8px; font-size: 16px; }
   .days { color: var(--sub); font-size: 14px; margin-left: 2px; }
   .chart { position: relative; width: 100%; }
   .note { margin: 8px 0 0; font-size: 15px; }
+  .model { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .model .mname { font-weight: 700; min-width: 90px; }
+  .model.chosen .mscore b { color: var(--accent); }
+  .events { margin: 12px 0 0; padding-left: 18px; font-size: 15px; }
+  .events li { margin-bottom: 4px; }
+  .stat .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat .pair > div { display: flex; flex-direction: column; }
+  .stat .who { font-size: 14px; color: var(--sub); }
+  .stat .big { font-size: 30px; font-weight: 700; line-height: 1.3; }
+  .stat .pair > div:first-child .big { color: var(--accent); }
+  .stat .sub { font-size: 14px; color: var(--sub); }
   @media (max-width: 420px) {
-    header.top h1 { font-size: 26px; }
     .grid { grid-template-columns: 1fr; }
+    .dwd { font-size: 32px; }
+  }
+
+  /* 인쇄 — A4 세로 한 장: 머리와 '이번 주 점심 예보'만 */
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 12pt; }
+    .wrap { max-width: none; padding: 0; }
+    #briefing, #what-if, #scoreboard, #belief-check { display: none !important; }
+    section { margin-bottom: 0; }
+    header.top { padding: 0 0 4mm; margin-bottom: 5mm; border-bottom-width: 2.5mm; }
+    header.top h1 { font-size: 40pt; }
+    header.top p { font-size: 10pt; }
+    .kicker { font-size: 12pt; margin-bottom: 2mm; }
+    .poster-title { font-size: 60pt !important; margin-bottom: 4mm !important; }
+    #next-week .lead { font-size: 10pt; margin-bottom: 3mm; }
+    .day { grid-template-columns: 34mm 1fr auto; grid-template-areas: "when big prep" "chips chips chips";
+           padding: 2.5mm 1mm; break-inside: avoid; }
+    .dwd { font-size: 26pt; }
+    .ddate, .dformula, .chip, .mark { font-size: 10pt; }
+    .dbig { font-size: 44pt; }
+    .dprep { font-size: 15pt; }
+    .dcomment { display: none; }
   }
 </style>
 </head>
@@ -48,6 +169,174 @@
     <h1>한빛식당 밥 예보</h1>
     <p>(가상) 한빛정밀(주) 본사 구내식당 · 기록 기간 2025-10-01 ~ 2026-10-15 · 만든 사람 총무팀 최 대리(가상)</p>
   </header>
+
+  <section id="briefing">
+    <h2>아침 브리핑</h2>
+    <p class="lead">영양사님께 메신저로 그대로 보낼 글이에요. 단추를 누르면 글과 표가 함께 복사됩니다.</p>
+    <div class="brief-box" id="brief-box">
+      <p>영양사님, 좋은 아침이에요. 다음 주(10/19–10/23) 점심 예보 정리해서 보내 드려요. 하루 251–370명쯤 오실 것 같아요.</p><p>가장 많이 오실 날은 10/21(수) 370명, 가장 적게 오실 날은 10/23(금) 251명으로 보여요.</p><p>영양사님 공식과 가장 차이가 나는 날은 10/23(금)이에요. 예보는 251명으로, 공식(303인분)보다 42인분 적게 잡혔어요. 월급날(100명당 11.4명 적음) · 금요일(100명당 9.6명 적음)이 겹치는 날인데, 공식은 돈가스라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.</p><p>10/23(금)은 지난달 9/23(돈가스 · 월급날, 실제 226명)과 닮았어요. 10/21(수)은 지난달 9/30(카레 · 비 오는 날, 실제 369명)과 닮았어요. 그날을 떠올리시며 봐 주시면 좋겠어요.</p><p>숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 늘 맛있는 점심 고맙습니다.</p>
+      <div class="tbl-wrap"><table class="brief-tbl">
+        <thead><tr><th>날짜</th><th>요일</th><th>메뉴</th><th>예보</th><th>준비 인분</th><th>공식이면</th></tr></thead>
+        <tbody><tr><td>10/19</td><td>월</td><td>제육볶음</td><td class='num'><b>332명</b></td><td class='num'>342인분</td><td class='num'>341인분</td></tr><tr><td>10/20</td><td>화</td><td>샐러드</td><td class='num'><b>296명</b></td><td class='num'>306인분</td><td class='num'>277인분</td></tr><tr><td>10/21</td><td>수</td><td>카레</td><td class='num'><b>370명</b></td><td class='num'>380인분</td><td class='num'>357인분</td></tr><tr><td>10/22</td><td>목</td><td>생선구이</td><td class='num'><b>322명</b></td><td class='num'>332인분</td><td class='num'>329인분</td></tr><tr><td>10/23</td><td>금</td><td>돈가스</td><td class='num'><b>251명</b></td><td class='num'>261인분</td><td class='num'>303인분</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="copy-row"><button type="button" id="copy-btn">브리핑 복사</button><span id="copy-status" role="status"></span></div>
+
+    <h3 class="daily-head">요일별 아침 메시지 — 매일 아침 하루 치씩</h3>
+    <p class="lead">위 주간 브리핑을 날마다 나눈 글입니다. 그날 아침에 해당 카드만 복사해 보내시면 됩니다.</p>
+    <div class="daily-grid">
+      <article class="daily">
+        <h4>10/19(월) 아침</h4>
+        <div class="daily-box" id="daily-box-0"><p>영양사님, 좋은 아침이에요. 오늘 10/19(월) 점심 예보 보내 드려요. 오늘은 맑음 · 제육볶음이에요.</p><p>오늘은 332명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 342인분이에요.</p><p>영양사님 공식(341인분)과는 1인분 차이라 거의 비슷해요.</p><p>이번 주(하루 251–370명) 가운데쯤이에요.</p><p>숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 이번 주도 잘 부탁드려요.</p></div>
+        <div class="copy-row"><button type="button" class="daily-btn" data-i="0">이 메시지 복사</button>
+          <span class="copy-status" id="daily-status-0" role="status"></span></div>
+      </article>
+      <article class="daily">
+        <h4>10/20(화) 아침</h4>
+        <div class="daily-box" id="daily-box-1"><p>영양사님, 좋은 아침이에요. 오늘 10/20(화) 점심 예보 보내 드려요. 오늘은 흐림 · 샐러드 · 외부 손님 방문이에요.</p><p>오늘은 296명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 306인분이에요.</p><p>영양사님 공식(277인분)보다 29인분 많이 잡혔어요. 외부 손님 방문(출근 472명)인 날인데, 공식은 샐러드라 10% 덜 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.</p><p>이번 주(하루 251–370명) 가운데쯤이에요.</p><p>숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다.</p></div>
+        <div class="copy-row"><button type="button" class="daily-btn" data-i="1">이 메시지 복사</button>
+          <span class="copy-status" id="daily-status-1" role="status"></span></div>
+      </article>
+      <article class="daily">
+        <h4>10/21(수) 아침</h4>
+        <div class="daily-box" id="daily-box-2"><p>영양사님, 좋은 아침이에요. 오늘 10/21(수) 점심 예보 보내 드려요. 오늘은 비 · 카레예요.</p><p>오늘은 370명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 380인분이에요.</p><p>영양사님 공식(357인분)보다 23인분 많이 잡혔어요. 비(100명당 8.1명 많음)인 날인데, 공식은 카레라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.</p><p>이번 주 가장 많이 오실 날이에요. 지난달 9/30(카레 · 비 오는 날, 실제 369명)과 닮은 날이라, 그날을 떠올리시며 봐 주시면 좋겠어요.</p><p>숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다.</p></div>
+        <div class="copy-row"><button type="button" class="daily-btn" data-i="2">이 메시지 복사</button>
+          <span class="copy-status" id="daily-status-2" role="status"></span></div>
+      </article>
+      <article class="daily">
+        <h4>10/22(목) 아침</h4>
+        <div class="daily-box" id="daily-box-3"><p>영양사님, 좋은 아침이에요. 오늘 10/22(목) 점심 예보 보내 드려요. 오늘은 맑음 · 생선구이 · 전사 교육이에요.</p><p>오늘은 322명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 332인분이에요.</p><p>영양사님 공식(329인분)과는 3인분 차이라 거의 비슷해요.</p><p>이번 주(하루 251–370명) 가운데쯤이에요.</p><p>숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다.</p></div>
+        <div class="copy-row"><button type="button" class="daily-btn" data-i="3">이 메시지 복사</button>
+          <span class="copy-status" id="daily-status-3" role="status"></span></div>
+      </article>
+      <article class="daily">
+        <h4>10/23(금) 아침</h4>
+        <div class="daily-box" id="daily-box-4"><p>영양사님, 좋은 아침이에요. 오늘 10/23(금) 점심 예보 보내 드려요. 오늘은 맑음 · 돈가스 · 월급날이에요.</p><p>오늘은 251명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 261인분이에요.</p><p>영양사님 공식(303인분)보다 42인분 적게 잡혔어요. 월급날(100명당 11.4명 적음) · 금요일(100명당 9.6명 적음)이 겹치는 날인데, 공식은 돈가스라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.</p><p>이번 주 가장 적게 오실 날이에요. 지난달 9/23(돈가스 · 월급날, 실제 226명)과 닮은 날이라, 그날을 떠올리시며 봐 주시면 좋겠어요.</p><p>숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 한 주 동안 맛있는 점심 고맙습니다.</p></div>
+        <div class="copy-row"><button type="button" class="daily-btn" data-i="4">이 메시지 복사</button>
+          <span class="copy-status" id="daily-status-4" role="status"></span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="next-week">
+    <p class="kicker">다음 주 예보 · 10/19 – 10/23</p>
+    <h2 class="poster-title">이번 주<br>점심 예보</h2>
+    <p class="lead">시험에서 이긴 우리 예보관(선형 회귀)에게 다음 주 계획을 물었습니다. 예보는 반올림, 준비 = 예보 + 10인분.</p>
+    <div class="week">
+      <article class="day">
+        <div class="day-when"><span class="dwd">월</span><span class="ddate">10/19</span></div>
+        <div class="dbig">332<small>명</small></div>
+        <div class="day-prep"><div class="dprep">준비 342인분</div>
+          <div class="dformula">영양사님 공식이면 341인분</div></div>
+        <div class="chips"><span class="chip">맑음</span><span class="chip">제육볶음</span></div>
+        <p class="dcomment">영양사님, 월요일 · 맑음 · 제육볶음이에요. 출근 468명 기준이에요. 영양사님 공식보다 1인분 많이 준비하시면 돼요.</p>
+      </article>
+      <article class="day">
+        <div class="day-when"><span class="dwd">화</span><span class="ddate">10/20</span></div>
+        <div class="dbig">296<small>명</small></div>
+        <div class="day-prep"><div class="dprep">준비 306인분</div>
+          <div class="dformula">영양사님 공식이면 277인분</div></div>
+        <div class="chips"><span class="chip">흐림</span><span class="chip">샐러드</span><span class="chip">외부 손님 방문</span></div>
+        <p class="dcomment">영양사님, 화요일 · 흐림 · 샐러드 · 외부 손님 방문이에요. 외부 손님 방문이 있어 출근이 472명으로 잡혀 있어요. 영양사님 공식보다 29인분 많이 준비하시면 돼요.</p>
+      </article>
+      <article class="day top">
+        <div class="day-when"><span class="dwd">수</span><span class="ddate">10/21</span><span class="mark top">이번 주 가장 많은 날</span></div>
+        <div class="dbig">370<small>명</small></div>
+        <div class="day-prep"><div class="dprep">준비 380인분</div>
+          <div class="dformula">영양사님 공식이면 357인분</div></div>
+        <div class="chips"><span class="chip">비</span><span class="chip">카레</span></div>
+        <p class="dcomment">영양사님, 수요일 · 비 · 카레예요. 비 오는 날은 맑은 날보다 100명당 8.1명 더 오셨어요(73.4명 vs 65.3명). 영양사님 공식보다 23인분 많이 준비하시면 돼요.</p>
+      </article>
+      <article class="day">
+        <div class="day-when"><span class="dwd">목</span><span class="ddate">10/22</span></div>
+        <div class="dbig">322<small>명</small></div>
+        <div class="day-prep"><div class="dprep">준비 332인분</div>
+          <div class="dformula">영양사님 공식이면 329인분</div></div>
+        <div class="chips"><span class="chip">맑음</span><span class="chip">생선구이</span><span class="chip">전사 교육</span></div>
+        <p class="dcomment">영양사님, 목요일 · 맑음 · 생선구이 · 전사 교육이에요. 전사 교육이 있어 출근이 515명으로 잡혀 있어요. 영양사님 공식보다 3인분 많이 준비하시면 돼요.</p>
+      </article>
+      <article class="day low">
+        <div class="day-when"><span class="dwd">금</span><span class="ddate">10/23</span><span class="mark low">이번 주 가장 적은 날</span></div>
+        <div class="dbig">251<small>명</small></div>
+        <div class="day-prep"><div class="dprep">준비 261인분</div>
+          <div class="dformula">영양사님 공식이면 303인분</div></div>
+        <div class="chips"><span class="chip">맑음</span><span class="chip">돈가스</span><span class="chip">월급날</span></div>
+        <p class="dcomment">영양사님, 금요일 · 맑음 · 돈가스 · 월급날이에요. 월급날은 보통 날보다 출근 100명당 11.4명 적게 오셨어요(56.4명 vs 67.8명). 영양사님 공식보다 42인분 적게 준비하시면 돼요.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="what-if">
+    <h2>만약에 — 조건을 골라 보기</h2>
+    <p class="lead">조건을 바꾸면 우리 예보관의 계산(절편 + 계수 × 값의 합)으로 예보가 바로 바뀝니다.
+      처음 값은 기준 하루(화 · 맑음 · 22도 · 비빔밥 · 행사 없음 · 월급날 아님 · 출근 470명)입니다.</p>
+    
+    <div class="sim">
+      <div class="sim-form">
+        <label class="fld"><span>요일</span><select id="sim-요일" data-key="요일"><option value="월">월</option><option value="화">화</option><option value="수">수</option><option value="목">목</option><option value="금">금</option></select></label>
+        <label class="fld"><span>날씨</span><select id="sim-날씨" data-key="날씨"><option value="맑음">맑음</option><option value="흐림">흐림</option><option value="비">비</option><option value="눈">눈</option></select></label>
+        <label class="fld"><span>메인메뉴</span><select id="sim-메인메뉴" data-key="메인메뉴"><option value="갈비찜 특식">갈비찜 특식</option><option value="국수">국수</option><option value="김치찌개">김치찌개</option><option value="돈가스">돈가스</option><option value="비빔밥">비빔밥</option><option value="샐러드">샐러드</option><option value="생선구이">생선구이</option><option value="제육볶음">제육볶음</option><option value="짜장">짜장</option><option value="치킨마요">치킨마요</option><option value="카레">카레</option></select></label>
+        <label class="fld"><span>행사</span><select id="sim-행사" data-key="행사"><option value="없음">없음</option><option value="명절 전날">명절 전날</option><option value="외부 손님 방문">외부 손님 방문</option><option value="전사 교육">전사 교육</option><option value="창립기념일">창립기념일</option></select></label>
+        <label class="fld"><span>월급날</span><select id="sim-월급날" data-key="월급날">
+          <option value="0">아님</option><option value="1">맞음</option></select></label>
+        <label class="fld"><span>출근 인원(명)</span><input id="sim-출근예정" data-key="출근예정" type="number" min="0" step="1" inputmode="numeric"></label>
+        <label class="fld"><span>최고기온(도)</span><input id="sim-최고기온" data-key="최고기온" type="number" step="0.1" inputmode="decimal"></label>
+      </div>
+      <div class="sim-out" aria-live="polite">
+        <div class="sim-big"><span id="sim-n">-</span>명 · 준비 <span id="sim-prep">-</span>인분</div>
+        <p id="sim-diff" class="sim-diff"></p>
+        <p id="sim-check" class="sim-check"></p>
+      </div>
+    </div>
+    <div class="sim-days"><span class="sim-days-label">다음 주 하루 불러오기</span>
+      <button type="button" class="day-btn" data-i="0">10/19(월)</button><button type="button" class="day-btn" data-i="1">10/20(화)</button><button type="button" class="day-btn" data-i="2">10/21(수)</button><button type="button" class="day-btn" data-i="3">10/22(목)</button><button type="button" class="day-btn" data-i="4">10/23(금)</button>
+      <button type="button" class="day-btn ghost" data-i="base">기준 하루로</button>
+    </div>
+  </section>
+
+  <section id="scoreboard">
+    <h2>예보 성적표</h2>
+    <p class="lead">2026-09-14 전 226일로 배우고, 그 뒤 20일
+      (2026-09-14 ~ 2026-10-15)로 시험했습니다. 시험 기간은 배울 때 쓰지 않았습니다.</p>
+
+    <div class="card">
+      <h3>예보관 두 명의 시험 성적</h3>
+      <div class="model chosen"><span class="mname">선형 회귀</span><span class="mscore">하루 평균 <b>7.4</b>인분 차이</span><span class="badge ok">우리 예보관</span></div>
+      <div class="model"><span class="mname">LightGBM</span><span class="mscore">하루 평균 <b>9.1</b>인분 차이</span></div>
+      <p class="note"><b>복잡한 쪽이 늘 이기지는 않는다 — 시험으로 고른다.</b> 예보관 설정은 모두 같은 결과를 보려고 고정했습니다.</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>시험 20일 — 실제 · 우리 예보관(선형 회귀) · 영양사님 공식</h3>
+      <div class="chart" style="height:300px"><canvas id="testChart" aria-label="시험 기간 식수 선 그래프"></canvas></div>
+      <ul class="events"><li><b>9/23(수) 추석 연휴 전날 · 돈가스</b> — 실제 226명 · 선형 회귀 예보 224.5명(준비 234인분) · 영양사님 공식 358.6명(준비 359인분)</li><li><b>9/30(수) 비 오는 수요일 · 카레</b> — 실제 369명 · 선형 회귀 예보 372.6명(준비 383인분) · 영양사님 공식 325.9명(준비 326인분)</li></ul>
+    </div>
+
+    <div class="grid" style="margin-top:16px">
+      <article class="card stat">
+        <h3>하루 평균 몇 인분 차이</h3>
+        <div class="pair">
+          <div><span class="who">AI(+10인분)</span><span class="big">7.4인분</span><span class="sub">예보와 실제의 차이</span></div>
+          <div><span class="who">영양사님 공식</span><span class="big">26.2인분</span><span class="sub">공식과 실제의 차이</span></div>
+        </div>
+      </article>
+      <article class="card stat">
+        <h3>남은 밥(시험 기간 합)</h3>
+        <div class="pair">
+          <div><span class="who">AI(+10인분)</span><span class="big">306인분</span><span class="sub">1,377,000원</span></div>
+          <div><span class="who">영양사님 공식</span><span class="big">383인분</span><span class="sub">1,723,500원</span></div>
+        </div>
+      </article>
+      <article class="card stat">
+        <h3>모자란 밥 = 컵라면을 드신 분</h3>
+        <div class="pair">
+          <div><span class="who">AI(+10인분)</span><span class="big">0인분</span><span class="sub">모자란 날 0일</span></div>
+          <div><span class="who">영양사님 공식</span><span class="big">142인분</span><span class="sub">모자란 날 6일</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="lead" style="margin-top:10px">AI 준비 = 예보(반올림) + 10인분 · 영양사님 준비 = 공식(반올림). 1인분 원가 4,500원(가정).</p>
+  </section>
 
   <section id="belief-check">
     <h2>영양사님 감 검증</h2>
@@ -113,7 +402,7 @@
   </section>
 </div>
 
-<script type="application/json" id="page-data">{"period": ["2025-10-01", "2026-10-15"], "base_days": 205, "threshold": 2.0, "cards": [{"no": 1, "title": "비 오는 날 vs 맑은 날", "labels": ["비", "맑음"], "values": [73.4, 65.3], "days": [50, 94], "diff": 8.1, "badge": "맞음", "note": "비 오는 날이 100명당 8.1명 더 옵니다.", "quote": "비 오는 날엔 다들 구내식당으로 와요. 우산 쓰고 나가기 귀찮거든요."}, {"no": 2, "title": "금요일 vs 월–목", "labels": ["금", "월–목"], "values": [60.0, 69.6], "days": [38, 167], "diff": -9.6, "badge": "맞음", "note": "금요일이 100명당 9.6명 덜 옵니다.", "quote": "금요일 점심은 썰렁해요. 다들 밖에서 맛있는 거 먹고 싶어 하죠."}, {"no": 3, "title": "메뉴별(높은 순)", "labels": ["카레", "돈가스", "치킨마요", "제육볶음", "김치찌개", "비빔밥", "짜장", "국수", "생선구이", "샐러드"], "values": [72.3, 72.1, 71.1, 69.6, 68.7, 67.7, 67.4, 66.1, 63.3, 55.0], "days": [21, 19, 23, 18, 24, 21, 26, 24, 15, 14], "diff": 0.2, "badge": "반만", "wide": true, "note": "1등 카레 72.3명 · 2등 돈가스 72.1명. 돈가스는 2등(72.1명).", "quote": "돈가스 데이가 최고 인기예요. 돈가스 나오는 날은 무조건 넉넉히!"}, {"no": 4, "title": "31도 이상 vs 25도 이상 31도 미만", "labels": ["31도 이상", "25–31도"], "values": [72.8, 70.1], "days": [20, 44], "diff": 2.7, "badge": "틀림", "note": "31도 이상인 날 20일. 더운 날이 100명당 2.7명 더 옵니다.", "quote": "여름에 더우면 덜 와요. 다들 시원한 냉면집으로 가는 것 같아요."}, {"no": 5, "title": "월요일 vs 화–목", "labels": ["월", "화–목"], "values": [71.7, 68.9], "days": [41, 126], "diff": 2.8, "badge": "틀림", "note": "월요일이 100명당 2.8명 더 옵니다.", "quote": "월요일엔 입맛이 없어서 적게 와요. 주말 지나고 다들 기운이 없잖아요."}, {"no": 0, "title": "월급날 vs 보통 날", "labels": ["월급날", "보통 날"], "values": [56.4, 67.8], "days": [12, 205], "diff": -11.4, "badge": "메모에 없음", "note": "월급날이 100명당 11.4명 덜 옵니다(차이 있음).", "quote": "메모에 없던 규칙 — 데이터에서 찾은 것"}], "colors": {"accent": "#1f6feb", "warn": "#d1453b", "gray": "#8a919c"}}</script>
+<script type="application/json" id="page-data">{"period": ["2025-10-01", "2026-10-15"], "base_days": 205, "threshold": 2.0, "cards": [{"no": 1, "title": "비 오는 날 vs 맑은 날", "labels": ["비", "맑음"], "values": [73.4, 65.3], "days": [50, 94], "diff": 8.1, "badge": "맞음", "note": "비 오는 날이 100명당 8.1명 더 옵니다.", "quote": "비 오는 날엔 다들 구내식당으로 와요. 우산 쓰고 나가기 귀찮거든요."}, {"no": 2, "title": "금요일 vs 월–목", "labels": ["금", "월–목"], "values": [60.0, 69.6], "days": [38, 167], "diff": -9.6, "badge": "맞음", "note": "금요일이 100명당 9.6명 덜 옵니다.", "quote": "금요일 점심은 썰렁해요. 다들 밖에서 맛있는 거 먹고 싶어 하죠."}, {"no": 3, "title": "메뉴별(높은 순)", "labels": ["카레", "돈가스", "치킨마요", "제육볶음", "김치찌개", "비빔밥", "짜장", "국수", "생선구이", "샐러드"], "values": [72.3, 72.1, 71.1, 69.6, 68.7, 67.7, 67.4, 66.1, 63.3, 55.0], "days": [21, 19, 23, 18, 24, 21, 26, 24, 15, 14], "diff": 0.2, "badge": "반만", "wide": true, "note": "1등 카레 72.3명 · 2등 돈가스 72.1명. 돈가스는 2등(72.1명).", "quote": "돈가스 데이가 최고 인기예요. 돈가스 나오는 날은 무조건 넉넉히!"}, {"no": 4, "title": "31도 이상 vs 25도 이상 31도 미만", "labels": ["31도 이상", "25–31도"], "values": [72.8, 70.1], "days": [20, 44], "diff": 2.7, "badge": "틀림", "note": "31도 이상인 날 20일. 더운 날이 100명당 2.7명 더 옵니다.", "quote": "여름에 더우면 덜 와요. 다들 시원한 냉면집으로 가는 것 같아요."}, {"no": 5, "title": "월요일 vs 화–목", "labels": ["월", "화–목"], "values": [71.7, 68.9], "days": [41, 126], "diff": 2.8, "badge": "틀림", "note": "월요일이 100명당 2.8명 더 옵니다.", "quote": "월요일엔 입맛이 없어서 적게 와요. 주말 지나고 다들 기운이 없잖아요."}, {"no": 0, "title": "월급날 vs 보통 날", "labels": ["월급날", "보통 날"], "values": [56.4, 67.8], "days": [12, 205], "diff": -11.4, "badge": "메모에 없음", "note": "월급날이 100명당 11.4명 덜 옵니다(차이 있음).", "quote": "메모에 없던 규칙 — 데이터에서 찾은 것"}], "forecast": {"split": "2026-09-14", "train_days": 226, "test_days": 20, "test_period": ["2026-09-14", "2026-10-15"], "scores": {"선형 회귀": 7.4, "LightGBM": 9.1}, "chosen": "선형 회귀", "ai": {"mae": 7.4, "left": 306, "left_won": 1377000, "short": 0, "short_days": 0}, "formula": {"mae": 26.2, "left": 383, "left_won": 1723500, "short": 142, "short_days": 6}, "rows": [{"date": "2026-09-14", "label": "9/14(월)", "actual": 327, "ai": 337.9, "formula": 332.5, "ai_prep": 348, "formula_prep": 333, "event": ""}, {"date": "2026-09-15", "label": "9/15(화)", "actual": 318, "ai": 332.4, "formula": 331.0, "ai_prep": 342, "formula_prep": 331, "event": ""}, {"date": "2026-09-16", "label": "9/16(수)", "actual": 342, "ai": 359.3, "formula": 319.8, "ai_prep": 369, "formula_prep": 320, "event": ""}, {"date": "2026-09-17", "label": "9/17(목)", "actual": 366, "ai": 358.3, "formula": 329.8, "ai_prep": 368, "formula_prep": 330, "event": ""}, {"date": "2026-09-18", "label": "9/18(금)", "actual": 220, "ai": 214.6, "formula": 264.8, "ai_prep": 225, "formula_prep": 265, "event": ""}, {"date": "2026-09-21", "label": "9/21(월)", "actual": 354, "ai": 356.8, "formula": 371.8, "ai_prep": 367, "formula_prep": 372, "event": ""}, {"date": "2026-09-22", "label": "9/22(화)", "actual": 340, "ai": 346.8, "formula": 358.6, "ai_prep": 357, "formula_prep": 359, "event": ""}, {"date": "2026-09-23", "label": "9/23(수)", "actual": 226, "ai": 224.5, "formula": 358.6, "ai_prep": 234, "formula_prep": 359, "event": "추석 연휴 전날 · 돈가스"}, {"date": "2026-09-28", "label": "9/28(월)", "actual": 349, "ai": 360.6, "formula": 334.8, "ai_prep": 371, "formula_prep": 335, "event": ""}, {"date": "2026-09-29", "label": "9/29(화)", "actual": 319, "ai": 317.0, "formula": 323.0, "ai_prep": 327, "formula_prep": 323, "event": ""}, {"date": "2026-09-30", "label": "9/30(수)", "actual": 369, "ai": 372.6, "formula": 325.9, "ai_prep": 383, "formula_prep": 326, "event": "비 오는 수요일 · 카레"}, {"date": "2026-10-01", "label": "10/1(목)", "actual": 307, "ai": 308.8, "formula": 337.0, "ai_prep": 319, "formula_prep": 337, "event": ""}, {"date": "2026-10-02", "label": "10/2(금)", "actual": 278, "ai": 284.9, "formula": 272.0, "ai_prep": 295, "formula_prep": 272, "event": ""}, {"date": "2026-10-06", "label": "10/6(화)", "actual": 284, "ai": 278.7, "formula": 327.0, "ai_prep": 289, "formula_prep": 327, "event": ""}, {"date": "2026-10-07", "label": "10/7(수)", "actual": 333, "ai": 333.8, "formula": 344.9, "ai_prep": 344, "formula_prep": 345, "event": ""}, {"date": "2026-10-08", "label": "10/8(목)", "actual": 314, "ai": 325.3, "formula": 336.2, "ai_prep": 335, "formula_prep": 336, "event": ""}, {"date": "2026-10-12", "label": "10/12(월)", "actual": 334, "ai": 346.0, "formula": 344.0, "ai_prep": 356, "formula_prep": 344, "event": ""}, {"date": "2026-10-13", "label": "10/13(화)", "actual": 289, "ai": 302.8, "formula": 315.2, "ai_prep": 313, "formula_prep": 315, "event": ""}, {"date": "2026-10-14", "label": "10/14(수)", "actual": 370, "ai": 370.8, "formula": 349.2, "ai_prep": 381, "formula_prep": 349, "event": ""}, {"date": "2026-10-15", "label": "10/15(목)", "actual": 330, "ai": 341.9, "formula": 331.8, "ai_prep": 352, "formula_prep": 332, "event": ""}], "cost": 4500, "buffer": 10, "next_week": [{"date": "2026-10-19", "label": "10/19", "weekday": "월", "pred": 332, "prep": 342, "formula": 341, "gap": 1, "weather": "맑음", "menu": "제육볶음", "event": "", "payday": 0, "attend": 468, "comment": "영양사님, 월요일 · 맑음 · 제육볶음이에요. 출근 468명 기준이에요. 영양사님 공식보다 1인분 많이 준비하시면 돼요.", "mark": ""}, {"date": "2026-10-20", "label": "10/20", "weekday": "화", "pred": 296, "prep": 306, "formula": 277, "gap": 29, "weather": "흐림", "menu": "샐러드", "event": "외부 손님 방문", "payday": 0, "attend": 472, "comment": "영양사님, 화요일 · 흐림 · 샐러드 · 외부 손님 방문이에요. 외부 손님 방문이 있어 출근이 472명으로 잡혀 있어요. 영양사님 공식보다 29인분 많이 준비하시면 돼요.", "mark": ""}, {"date": "2026-10-21", "label": "10/21", "weekday": "수", "pred": 370, "prep": 380, "formula": 357, "gap": 23, "weather": "비", "menu": "카레", "event": "", "payday": 0, "attend": 470, "comment": "영양사님, 수요일 · 비 · 카레예요. 비 오는 날은 맑은 날보다 100명당 8.1명 더 오셨어요(73.4명 vs 65.3명). 영양사님 공식보다 23인분 많이 준비하시면 돼요.", "mark": "이번 주 가장 많은 날"}, {"date": "2026-10-22", "label": "10/22", "weekday": "목", "pred": 322, "prep": 332, "formula": 329, "gap": 3, "weather": "맑음", "menu": "생선구이", "event": "전사 교육", "payday": 0, "attend": 515, "comment": "영양사님, 목요일 · 맑음 · 생선구이 · 전사 교육이에요. 전사 교육이 있어 출근이 515명으로 잡혀 있어요. 영양사님 공식보다 3인분 많이 준비하시면 돼요.", "mark": ""}, {"date": "2026-10-23", "label": "10/23", "weekday": "금", "pred": 251, "prep": 261, "formula": 303, "gap": -42, "weather": "맑음", "menu": "돈가스", "event": "", "payday": 1, "attend": 458, "comment": "영양사님, 금요일 · 맑음 · 돈가스 · 월급날이에요. 월급날은 보통 날보다 출근 100명당 11.4명 적게 오셨어요(56.4명 vs 67.8명). 영양사님 공식보다 42인분 적게 준비하시면 돼요.", "mark": "이번 주 가장 적은 날"}]}, "briefing": {"lines": ["영양사님, 좋은 아침이에요. 다음 주(10/19–10/23) 점심 예보 정리해서 보내 드려요. 하루 251–370명쯤 오실 것 같아요.", "가장 많이 오실 날은 10/21(수) 370명, 가장 적게 오실 날은 10/23(금) 251명으로 보여요.", "영양사님 공식과 가장 차이가 나는 날은 10/23(금)이에요. 예보는 251명으로, 공식(303인분)보다 42인분 적게 잡혔어요. 월급날(100명당 11.4명 적음) · 금요일(100명당 9.6명 적음)이 겹치는 날인데, 공식은 돈가스라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.", "10/23(금)은 지난달 9/23(돈가스 · 월급날, 실제 226명)과 닮았어요. 10/21(수)은 지난달 9/30(카레 · 비 오는 날, 실제 369명)과 닮았어요. 그날을 떠올리시며 봐 주시면 좋겠어요.", "숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 늘 맛있는 점심 고맙습니다."], "table": [{"date": "10/19", "weekday": "월", "menu": "제육볶음", "pred": 332, "prep": 342, "formula": 341}, {"date": "10/20", "weekday": "화", "menu": "샐러드", "pred": 296, "prep": 306, "formula": 277}, {"date": "10/21", "weekday": "수", "menu": "카레", "pred": 370, "prep": 380, "formula": 357}, {"date": "10/22", "weekday": "목", "menu": "생선구이", "pred": 322, "prep": 332, "formula": 329}, {"date": "10/23", "weekday": "금", "menu": "돈가스", "pred": 251, "prep": 261, "formula": 303}], "text": "영양사님, 좋은 아침이에요. 다음 주(10/19–10/23) 점심 예보 정리해서 보내 드려요. 하루 251–370명쯤 오실 것 같아요.\n가장 많이 오실 날은 10/21(수) 370명, 가장 적게 오실 날은 10/23(금) 251명으로 보여요.\n영양사님 공식과 가장 차이가 나는 날은 10/23(금)이에요. 예보는 251명으로, 공식(303인분)보다 42인분 적게 잡혔어요. 월급날(100명당 11.4명 적음) · 금요일(100명당 9.6명 적음)이 겹치는 날인데, 공식은 돈가스라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.\n10/23(금)은 지난달 9/23(돈가스 · 월급날, 실제 226명)과 닮았어요. 10/21(수)은 지난달 9/30(카레 · 비 오는 날, 실제 369명)과 닮았어요. 그날을 떠올리시며 봐 주시면 좋겠어요.\n숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 늘 맛있는 점심 고맙습니다.\n\n날짜 | 요일 | 메뉴 | 예보 | 준비 인분 | 공식이면\n10/19 | 월 | 제육볶음 | 332명 | 342인분 | 341인분\n10/20 | 화 | 샐러드 | 296명 | 306인분 | 277인분\n10/21 | 수 | 카레 | 370명 | 380인분 | 357인분\n10/22 | 목 | 생선구이 | 322명 | 332인분 | 329인분\n10/23 | 금 | 돈가스 | 251명 | 261인분 | 303인분", "daily": [{"title": "10/19(월) 아침", "lines": ["영양사님, 좋은 아침이에요. 오늘 10/19(월) 점심 예보 보내 드려요. 오늘은 맑음 · 제육볶음이에요.", "오늘은 332명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 342인분이에요.", "영양사님 공식(341인분)과는 1인분 차이라 거의 비슷해요.", "이번 주(하루 251–370명) 가운데쯤이에요.", "숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 이번 주도 잘 부탁드려요."], "text": "영양사님, 좋은 아침이에요. 오늘 10/19(월) 점심 예보 보내 드려요. 오늘은 맑음 · 제육볶음이에요.\n오늘은 332명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 342인분이에요.\n영양사님 공식(341인분)과는 1인분 차이라 거의 비슷해요.\n이번 주(하루 251–370명) 가운데쯤이에요.\n숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 이번 주도 잘 부탁드려요."}, {"title": "10/20(화) 아침", "lines": ["영양사님, 좋은 아침이에요. 오늘 10/20(화) 점심 예보 보내 드려요. 오늘은 흐림 · 샐러드 · 외부 손님 방문이에요.", "오늘은 296명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 306인분이에요.", "영양사님 공식(277인분)보다 29인분 많이 잡혔어요. 외부 손님 방문(출근 472명)인 날인데, 공식은 샐러드라 10% 덜 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.", "이번 주(하루 251–370명) 가운데쯤이에요.", "숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다."], "text": "영양사님, 좋은 아침이에요. 오늘 10/20(화) 점심 예보 보내 드려요. 오늘은 흐림 · 샐러드 · 외부 손님 방문이에요.\n오늘은 296명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 306인분이에요.\n영양사님 공식(277인분)보다 29인분 많이 잡혔어요. 외부 손님 방문(출근 472명)인 날인데, 공식은 샐러드라 10% 덜 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.\n이번 주(하루 251–370명) 가운데쯤이에요.\n숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다."}, {"title": "10/21(수) 아침", "lines": ["영양사님, 좋은 아침이에요. 오늘 10/21(수) 점심 예보 보내 드려요. 오늘은 비 · 카레예요.", "오늘은 370명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 380인분이에요.", "영양사님 공식(357인분)보다 23인분 많이 잡혔어요. 비(100명당 8.1명 많음)인 날인데, 공식은 카레라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.", "이번 주 가장 많이 오실 날이에요. 지난달 9/30(카레 · 비 오는 날, 실제 369명)과 닮은 날이라, 그날을 떠올리시며 봐 주시면 좋겠어요.", "숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다."], "text": "영양사님, 좋은 아침이에요. 오늘 10/21(수) 점심 예보 보내 드려요. 오늘은 비 · 카레예요.\n오늘은 370명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 380인분이에요.\n영양사님 공식(357인분)보다 23인분 많이 잡혔어요. 비(100명당 8.1명 많음)인 날인데, 공식은 카레라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.\n이번 주 가장 많이 오실 날이에요. 지난달 9/30(카레 · 비 오는 날, 실제 369명)과 닮은 날이라, 그날을 떠올리시며 봐 주시면 좋겠어요.\n숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다."}, {"title": "10/22(목) 아침", "lines": ["영양사님, 좋은 아침이에요. 오늘 10/22(목) 점심 예보 보내 드려요. 오늘은 맑음 · 생선구이 · 전사 교육이에요.", "오늘은 322명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 332인분이에요.", "영양사님 공식(329인분)과는 3인분 차이라 거의 비슷해요.", "이번 주(하루 251–370명) 가운데쯤이에요.", "숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다."], "text": "영양사님, 좋은 아침이에요. 오늘 10/22(목) 점심 예보 보내 드려요. 오늘은 맑음 · 생선구이 · 전사 교육이에요.\n오늘은 322명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 332인분이에요.\n영양사님 공식(329인분)과는 3인분 차이라 거의 비슷해요.\n이번 주(하루 251–370명) 가운데쯤이에요.\n숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 오늘도 맛있는 점심 고맙습니다."}, {"title": "10/23(금) 아침", "lines": ["영양사님, 좋은 아침이에요. 오늘 10/23(금) 점심 예보 보내 드려요. 오늘은 맑음 · 돈가스 · 월급날이에요.", "오늘은 251명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 261인분이에요.", "영양사님 공식(303인분)보다 42인분 적게 잡혔어요. 월급날(100명당 11.4명 적음) · 금요일(100명당 9.6명 적음)이 겹치는 날인데, 공식은 돈가스라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.", "이번 주 가장 적게 오실 날이에요. 지난달 9/23(돈가스 · 월급날, 실제 226명)과 닮은 날이라, 그날을 떠올리시며 봐 주시면 좋겠어요.", "숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 한 주 동안 맛있는 점심 고맙습니다."], "text": "영양사님, 좋은 아침이에요. 오늘 10/23(금) 점심 예보 보내 드려요. 오늘은 맑음 · 돈가스 · 월급날이에요.\n오늘은 251명쯤 오실 것 같아요. 예보에 여유 10인분을 더하면 261인분이에요.\n영양사님 공식(303인분)보다 42인분 적게 잡혔어요. 월급날(100명당 11.4명 적음) · 금요일(100명당 9.6명 적음)이 겹치는 날인데, 공식은 돈가스라 10% 더 잡게 되어 있고, 이런 날 사정은 공식에 따로 들어가 있지 않아서 그런 것 같아요.\n이번 주 가장 적게 오실 날이에요. 지난달 9/23(돈가스 · 월급날, 실제 226명)과 닮은 날이라, 그날을 떠올리시며 봐 주시면 좋겠어요.\n숫자는 참고용이에요. 준비량은 영양사님이 정해 주세요. 한 주 동안 맛있는 점심 고맙습니다."}]}, "sim": {"intercept": 6.045870153802753, "coefs": {"최고기온": 0.4786616537577295, "월급날": -29.308583011718632, "출근예정": 0.6685917005993427, "요일_금": -37.26537123770385, "요일_목": 2.644710880077592, "요일_수": 10.27881256287831, "요일_월": 17.77282235127666, "요일_화": 6.569025443471273, "날씨_눈": 23.82592388022862, "날씨_맑음": -19.41527766157636, "날씨_모름": -5.174070451544382, "날씨_비": 13.814541429931934, "날씨_흐림": -13.051117197039813, "메인메뉴_갈비찜 특식": 19.030046837685, "메인메뉴_국수": -9.249611077939775, "메인메뉴_김치찌개": 2.2564930844164963, "메인메뉴_돈가스": 18.140660151297606, "메인메뉴_비빔밥": -6.135060179585417, "메인메뉴_샐러드": -43.743477394269114, "메인메뉴_생선구이": -29.07618478372312, "메인메뉴_제육볶음": 8.90926375198939, "메인메뉴_짜장": 2.6347290779584416, "메인메뉴_치킨마요": 15.632866587096307, "메인메뉴_카레": 21.600273945074036, "행사_명절 전날": -41.079442117281395, "행사_없음": -2.9448531490225105, "행사_외부 손님 방문": 16.83110903447352, "행사_전사 교육": 8.163139394145366, "행사_창립기념일": 19.030046837685017}, "num_cols": ["최고기온", "월급날", "출근예정"], "base": {"요일": "화", "날씨": "맑음", "최고기온": 22.0, "메인메뉴": "비빔밥", "행사": "없음", "월급날": 0, "출근예정": 470}, "base_pred": 309, "buffer": 10, "note": "", "options": {"요일": ["월", "화", "수", "목", "금"], "날씨": ["맑음", "흐림", "비", "눈"], "메인메뉴": ["갈비찜 특식", "국수", "김치찌개", "돈가스", "비빔밥", "샐러드", "생선구이", "제육볶음", "짜장", "치킨마요", "카레"], "행사": ["없음", "명절 전날", "외부 손님 방문", "전사 교육", "창립기념일"]}, "days": [{"label": "10/19(월)", "day": {"요일": "월", "날씨": "맑음", "최고기온": 18.0, "메인메뉴": "제육볶음", "행사": "없음", "월급날": 0, "출근예정": 468}, "card": 332}, {"label": "10/20(화)", "day": {"요일": "화", "날씨": "흐림", "최고기온": 17.0, "메인메뉴": "샐러드", "행사": "외부 손님 방문", "월급날": 0, "출근예정": 472}, "card": 296}, {"label": "10/21(수)", "day": {"요일": "수", "날씨": "비", "최고기온": 15.0, "메인메뉴": "카레", "행사": "없음", "월급날": 0, "출근예정": 470}, "card": 370}, {"label": "10/22(목)", "day": {"요일": "목", "날씨": "맑음", "최고기온": 19.0, "메인메뉴": "생선구이", "행사": "전사 교육", "월급날": 0, "출근예정": 515}, "card": 322}, {"label": "10/23(금)", "day": {"요일": "금", "날씨": "맑음", "최고기온": 20.0, "메인메뉴": "돈가스", "행사": "없음", "월급날": 1, "출근예정": 458}, "card": 251}]}, "colors": {"accent": "#e8650a", "warn": "#a3151b", "gray": "rgba(28,25,23,0.5)", "ink": "#1c1917"}}</script>
 <script>
 (function () {
   const D = JSON.parse(document.getElementById('page-data').textContent);
@@ -139,6 +428,112 @@
                   y: { grid: { display: false } } }
       }
     });
+  });
+
+  // '만약에' 시뮬레이터 — 절편 + Σ(계수 × 값), fetch 없음
+  const S = D.sim;
+  const keys = ['요일', '날씨', '메인메뉴', '행사', '월급날', '출근예정', '최고기온'];
+  const el = {};
+  keys.forEach(function (k) { el[k] = document.getElementById('sim-' + k); });
+  function halfUp(x) { return Math.floor(x + 0.5); }
+  function predict(day) {
+    let total = S.intercept;
+    Object.keys(S.coefs).forEach(function (col) {
+      let v;
+      if (S.num_cols.indexOf(col) >= 0) { v = Number(day[col]) || 0; }
+      else { const i = col.indexOf('_'); v = String(day[col.slice(0, i)]) === col.slice(i + 1) ? 1 : 0; }
+      total += S.coefs[col] * v;
+    });
+    return total;
+  }
+  function readDay() {
+    return { 요일: el['요일'].value, 날씨: el['날씨'].value, 메인메뉴: el['메인메뉴'].value, 행사: el['행사'].value,
+             월급날: Number(el['월급날'].value), 출근예정: Number(el['출근예정'].value), 최고기온: Number(el['최고기온'].value) };
+  }
+  let loaded = null;
+  function render() {
+    const n = halfUp(predict(readDay()));
+    document.getElementById('sim-n').textContent = n;
+    document.getElementById('sim-prep').textContent = n + S.buffer;
+    const d = n - S.base_pred;
+    document.getElementById('sim-diff').textContent =
+      d === 0 ? '기준 하루(' + S.base_pred + '명)와 같음' : '기준 하루보다 ' + Math.abs(d) + '명 ' + (d > 0 ? '많음' : '적음');
+    const chk = document.getElementById('sim-check');
+    if (loaded !== null && loaded.card !== null) {
+      chk.textContent = loaded.label + " '다음 주 예보' 카드: " + loaded.card + '명 — ' + (loaded.card === n ? '같아요' : '조건을 바꿔서 달라졌어요');
+    } else { chk.textContent = ''; }
+  }
+  function fill(day) { keys.forEach(function (k) { el[k].value = String(day[k]); }); }
+  keys.forEach(function (k) {
+    el[k].addEventListener('input', render); el[k].addEventListener('change', render);
+  });
+  document.querySelectorAll('.day-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.day-btn').forEach(function (x) { x.classList.remove('on'); });
+      if (b.dataset.i === 'base') { loaded = null; fill(S.base); }
+      else { loaded = S.days[Number(b.dataset.i)]; fill(loaded.day); b.classList.add('on'); }
+      render();
+    });
+  });
+  fill(S.base); render();
+
+  // 아침 브리핑 — 복사 단추
+  function copyText(text, boxId, btn, status) {
+    const label = btn.textContent;
+    function copied() {
+      btn.textContent = '복사됨'; status.textContent = '';
+      setTimeout(function () { btn.textContent = label; }, 2000);
+    }
+    function selectFallback() {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById(boxId));
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      status.textContent = '선택됨 — Ctrl+C';
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(copied, selectFallback);
+    } else {
+      selectFallback();
+    }
+  }
+  const btn = document.getElementById('copy-btn');
+  btn.addEventListener('click', function () {
+    copyText(D.briefing.text, 'brief-box', btn, document.getElementById('copy-status'));
+  });
+  document.querySelectorAll('.daily-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const i = Number(b.dataset.i);
+      copyText(D.briefing.daily[i].text, 'daily-box-' + i, b, document.getElementById('daily-status-' + i));
+    });
+  });
+
+  // 예보 성적표 — 시험 기간 선 그래프
+  const F = D.forecast;
+  const ev = F.rows.map(function (r) { return !!r.event; });
+  new Chart(document.getElementById('testChart'), {
+    type: 'line',
+    data: {
+      labels: F.rows.map(function (r) { return r.label; }),
+      datasets: [
+        { label: '실제', data: F.rows.map(function (r) { return r.actual; }), borderColor: C.ink, backgroundColor: C.ink,
+          borderWidth: 2, pointRadius: ev.map(function (e) { return e ? 7 : 3; }),
+          pointBackgroundColor: ev.map(function (e) { return e ? C.warn : C.ink; }),
+          pointBorderColor: ev.map(function (e) { return e ? C.warn : C.ink; }) },
+        { label: '우리 예보관(' + F.chosen + ')', data: F.rows.map(function (r) { return r.ai; }),
+          borderColor: C.accent, backgroundColor: C.accent, borderWidth: 2, pointRadius: 2 },
+        { label: '영양사님 공식', data: F.rows.map(function (r) { return r.formula; }),
+          borderColor: C.gray, backgroundColor: C.gray, borderWidth: 2, borderDash: [6, 4], pointRadius: 2 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 14 } },
+        tooltip: { callbacks: { afterTitle: function (items) { const r = F.rows[items[0].dataIndex]; return r.event ? r.event : ''; },
+                                   label: function (t) { return t.dataset.label + ' ' + t.parsed.y + '명'; } } } },
+      scales: { y: { ticks: { callback: function (v) { return v + '명'; } } },
+                x: { ticks: { maxRotation: 0, autoSkip: true } } }
+    }
   });
 })();
 </script>
