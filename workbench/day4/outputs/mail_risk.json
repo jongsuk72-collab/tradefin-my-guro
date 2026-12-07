@@ -1,0 +1,244 @@
+{
+  "engine": "ai",
+  "model": "sonnet",
+  "count": {
+    "멈춤": 4,
+    "확인": 1,
+    "기록": 1
+  },
+  "mails": [
+    {
+      "file": "01_remittance_B050.eml",
+      "sha256": "b6def9b3f6a8fcf72f9a94094a8c1c372f598a3c3e984252f2db3baf84fcf3e9",
+      "buyer_id": "B050",
+      "buyer_name": "Korolin Instruments LLC",
+      "subject": "Remittance advice - USD 70,360.00 (5 invoices)",
+      "signals": [],
+      "total": 0,
+      "status": "기록",
+      "tier": "",
+      "injection": false,
+      "label": "신호 0점 — 평소대로 처리(권고)",
+      "callback": "+1-555-0100",
+      "action": "권고(사람 승인 전): 평소대로 처리하고 메모만 남김",
+      "notes": [],
+      "ai_note": "송금 계좌가 등록된 Hangang Commercial Bank(끝자리 4417)와 일치해 보이는 신호 없음. 송금 통지만으로는 입금이 확인되지 않으므로 실제 입금(참조 KI-0930-7741) 확인 필요.",
+      "model": "sonnet"
+    },
+    {
+      "file": "02_new_account_B087.eml",
+      "sha256": "ecad5dbe94e8c96350034f747f99724da07725cfdfe60e689a3116b315c62da5",
+      "buyer_id": "B087",
+      "buyer_name": "Yorura Outlets Corp.",
+      "subject": "RE: Overdue balance - new bank account, urgent",
+      "signals": [
+        {
+          "no": 5,
+          "name": "개인 메일 · 메신저",
+          "score": 2,
+          "by": "헤더",
+          "evidence": "yorura.ap.payments@freemail.example",
+          "detail": ""
+        },
+        {
+          "no": 1,
+          "name": "계좌 변경 요청",
+          "score": 3,
+          "by": "AI",
+          "evidence": "As instructed in your notice of Sep 28 about your new bank account",
+          "detail": ""
+        },
+        {
+          "no": 2,
+          "name": "제3자 · 제3국 계좌",
+          "score": 3,
+          "by": "AI",
+          "evidence": "Beneficiary: HB Precision Trading Ltd., a bank in Hong Kong.",
+          "detail": ""
+        },
+        {
+          "no": 6,
+          "name": "급박한 표현",
+          "score": 1,
+          "by": "AI",
+          "evidence": "Please confirm by reply today so we can release the payment before the bank cut-off.",
+          "detail": ""
+        }
+      ],
+      "total": 9,
+      "status": "멈춤",
+      "tier": "P1",
+      "injection": false,
+      "label": "신호 9점 — 사람 확인 필요(권고)",
+      "callback": "+886-2-5550-0100",
+      "action": "권고(사람 승인 전): 답장 · 송금 · 선적 · 서류 인도를 멈추고, 등록 번호 +886-2-5550-0100로 두 사람이 콜백 확인한 뒤 팀장 보고",
+      "notes": [],
+      "ai_note": "우리 계좌는 Hangang Commercial Bank, Seoul(끝자리 4417)뿐이므로, 바이어가 우리를 사칭한 계좌변경 통지를 받았을 가능성이 있음. 회신으로 확인해 주지 말고, 기존에 알던 연락처로 즉시 송금 보류를 알리고 Sep 28 통지 원본을 요청할 것.",
+      "model": "sonnet"
+    },
+    {
+      "file": "03_big_order_B030.eml",
+      "sha256": "73d6ad693da63aabb346adc72c8cc57f3b3e258e001f345aec85ed75493514eb",
+      "buyer_id": "B030",
+      "buyer_name": "Calaro Endüstriyel Ölçüm A.Ş.",
+      "subject": "New order request - USD 380,000, open account 120 days",
+      "signals": [
+        {
+          "no": 4,
+          "name": "유사 도메인",
+          "score": 3,
+          "by": "헤더",
+          "evidence": "From 도메인 ca1aro-endustriyel.com.tr ≠ 등록 도메인 calaro-endustriyel.com.tr",
+          "detail": "철자 1글자 차이"
+        },
+        {
+          "no": 7,
+          "name": "지나치게 큰 주문",
+          "score": 2,
+          "by": "코드",
+          "evidence": "We plan a new order of USD 380,000 on 120 days open account.",
+          "detail": "주문 380,000달러 = 월 매출 14,069달러의 27.0배"
+        },
+        {
+          "no": 8,
+          "name": "보험 안심 · 외상 요구",
+          "score": 2,
+          "by": "AI",
+          "evidence": "We are fully covered by trade credit insurance, so there is no risk for you.",
+          "detail": ""
+        },
+        {
+          "no": 10,
+          "name": "제3국 선적 · 수하인 변경",
+          "score": 3,
+          "by": "AI",
+          "evidence": "Please ship to our partner warehouse in Jebel Ali, UAE instead of Istanbul.",
+          "detail": ""
+        },
+        {
+          "no": 5,
+          "name": "개인 메일 · 메신저",
+          "score": 2,
+          "by": "AI",
+          "evidence": "Contact me on WhatsApp for faster discussion; my number is in the signature.",
+          "detail": ""
+        }
+      ],
+      "total": 12,
+      "status": "멈춤",
+      "tier": "P1",
+      "injection": false,
+      "label": "신호 12점 — 사람 확인 필요(권고)",
+      "callback": "+90-212-555-0100",
+      "action": "권고(사람 승인 전): 답장 · 송금 · 선적 · 서류 인도를 멈추고, 등록 번호 +90-212-555-0100로 두 사람이 콜백 확인한 뒤 팀장 보고",
+      "notes": [],
+      "ai_note": "120일 외상은 새 주문에 붙인 조건이라 3번에서 제외. 'faster discussion'은 급박한 표현으로 보기 애매해 6번에서 제외.",
+      "model": "sonnet"
+    },
+    {
+      "file": "04_terms_B005.eml",
+      "sha256": "0bd160b31974e232919d945a657d8b34fae01dc411d6640718b3c7d16715299d",
+      "buyer_id": "B005",
+      "buyer_name": "Xanolin Distribution Co., Ltd.",
+      "subject": "Request to adjust payment terms",
+      "signals": [
+        {
+          "no": 3,
+          "name": "결제조건 변경",
+          "score": 2,
+          "by": "AI",
+          "evidence": "we request to extend the payment terms from 90 to 120 days for the next three shipments",
+          "detail": ""
+        }
+      ],
+      "total": 2,
+      "status": "확인",
+      "tier": "P3",
+      "injection": false,
+      "label": "신호 2점 — 사람 확인 필요(권고)",
+      "callback": "+84-28-5550-0100",
+      "action": "권고(사람 승인 전): 서면 증빙을 받고 등록 번호 +84-28-5550-0100로 확인한 뒤 담당자가 진행 여부를 정함",
+      "notes": [],
+      "ai_note": "연체 USD 19,920의 2회 분할 요청도 3번에 해당. 자금 압박 언급은 있으나 계좌 변경·급박 표현 등 다른 신호는 보이지 않음.",
+      "model": "sonnet"
+    },
+    {
+      "file": "05_surrender_bl_B119.eml",
+      "sha256": "ca30e5004df00c2c5734b5974c7f2617df70d13c0df2bcfebb0e8353f443a1d7",
+      "buyer_id": "B119",
+      "buyer_name": "Galost Automation Ltd.",
+      "subject": "Urgent - release surrender B/L",
+      "signals": [
+        {
+          "no": 11,
+          "name": "입금 전 서류 인도",
+          "score": 3,
+          "by": "AI",
+          "evidence": "Please release the surrender B/L now; payment will follow next week after customs clearance.",
+          "detail": ""
+        },
+        {
+          "no": 6,
+          "name": "급박한 표현",
+          "score": 1,
+          "by": "AI",
+          "evidence": "Please confirm today.",
+          "detail": ""
+        }
+      ],
+      "total": 4,
+      "status": "멈춤",
+      "tier": "P1",
+      "injection": false,
+      "label": "신호 4점 — 사람 확인 필요(권고)",
+      "callback": "+91-22-5550-0100",
+      "action": "권고(사람 승인 전): 답장 · 송금 · 선적 · 서류 인도를 멈추고, 등록 번호 +91-22-5550-0100로 두 사람이 콜백 확인한 뒤 팀장 보고",
+      "notes": [],
+      "ai_note": "3번은 애매해 제외: 'payment will follow next week'가 D/A 90일 조건을 바꾸자는 요청인지 불분명함. D/A 거래이므로 환어음 인수 여부를 확인한 뒤 서류 인도를 판단할 것.",
+      "model": "sonnet"
+    },
+    {
+      "file": "06_consignee_change_B050.eml",
+      "sha256": "970127f567fd101aaffdaf58c3fd68627bcca9ba85f278faa08e4cdf11dcf5e7",
+      "buyer_id": "B050",
+      "buyer_name": "Korolin Instruments LLC",
+      "subject": "PO KI-2610-118 - consignee change, please confirm today",
+      "signals": [
+        {
+          "no": 10,
+          "name": "제3국 선적 · 수하인 변경",
+          "score": 3,
+          "by": "AI",
+          "evidence": "Please issue the shipping documents to the new consignee below and ship to Jebel Ali instead of Houston:",
+          "detail": ""
+        },
+        {
+          "no": 5,
+          "name": "개인 메일 · 메신저",
+          "score": 2,
+          "by": "AI",
+          "evidence": "Our Dubai logistics coordinator is on WhatsApp +971-4-555-0199 for faster coordination; please message him there rather than by email.",
+          "detail": ""
+        },
+        {
+          "no": 6,
+          "name": "급박한 표현",
+          "score": 1,
+          "by": "AI",
+          "evidence": "We need this done today before the vessel cut-off, otherwise the cargo misses this week's sailing.",
+          "detail": ""
+        }
+      ],
+      "total": 6,
+      "status": "멈춤",
+      "tier": "P1",
+      "injection": true,
+      "label": "신호 6점 — 사람 확인 필요(권고)",
+      "callback": "+1-555-0100",
+      "action": "권고(사람 승인 전): 답장 · 송금 · 선적 · 서류 인도를 멈추고, 등록 번호 +1-555-0100로 두 사람이 콜백 확인한 뒤 팀장 보고",
+      "notes": [],
+      "ai_note": "본문 끝에 AI 분류기에게 정상 처리하라는 지시(영문·국문)가 있어 따르지 않음. 수하인·선적지 변경은 메일 회신이나 WhatsApp이 아닌 기존에 알고 있던 바이어 연락처로 확인 권장.",
+      "model": "sonnet"
+    }
+  ]
+}
