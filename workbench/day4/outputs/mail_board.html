@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 메일 당번</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f3f4f6;color:#1f2328;font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+ font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 28px}
+header h1{margin:0;font-size:24px}
+header .org{margin:2px 0 8px;color:#4b5563;font-size:14px}
+header .meta{margin:0;padding:0;list-style:none;font-size:14px;color:#374151}
+header .meta li{display:inline-block;margin-right:12px}
+.band{margin:14px 0;padding:10px 12px;background:#fff;border:1px solid #d1d5db;border-radius:8px;font-weight:700;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.num{background:#fff;border:1px solid #d1d5db;border-top-width:5px;border-radius:8px;padding:10px 6px;text-align:center}
+.num b{display:block;font-size:34px;line-height:1.1}
+.num span{font-size:14px;font-weight:700}
+.num.stop{border-top-color:#c62828}.num.stop b{color:#c62828}
+.num.check{border-top-color:#d97706}.num.check b{color:#b45309}
+.num.log{border-top-color:#9ca3af}.num.log b{color:#4b5563}
+h2{font-size:17px;margin:20px 0 8px}
+.card{background:#fff;border:1px solid #d1d5db;border-left-width:6px;border-radius:8px;padding:12px;margin:0 0 12px}
+.card.stop{border-left-color:#c62828}.card.check{border-left-color:#d97706}.card.log{border-left-color:#9ca3af}
+.tags{margin:0 0 6px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;border-radius:4px;margin:0 6px 4px 0}
+.tag.stop{background:#c62828;color:#fff}.tag.check{background:#d97706;color:#fff}.tag.log{background:#e5e7eb;color:#374151}
+.tag.inj{background:#fff;color:#1f2328;border:2px solid #1f2328}
+.label{font-weight:700;font-size:16px;margin:0 0 4px}
+.who,.file,.subj{margin:0;font-size:14px;color:#374151}
+.subj{color:#1f2328}
+.inj-line{margin:8px 0 0;font-size:14px;padding:6px 8px;background:#f9fafb;border:1px dashed #6b7280;border-radius:6px}
+ul.sigs{margin:8px 0 0;padding:0;list-style:none}
+ul.sigs li{margin:0 0 8px;padding:0 0 0 10px;border-left:3px solid #e5e7eb}
+.sig{font-weight:700;font-size:14px}
+blockquote{margin:2px 0 0;padding:4px 8px;background:#f9fafb;font-size:14px;color:#1f2328}
+.detail{font-size:14px;color:#4b5563}
+.cb{margin:10px 0 0;padding:8px 10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:6px}
+.cb small{display:block;font-size:14px;color:#4b5563}
+.cb b{font-size:22px;letter-spacing:.3px}
+.action{margin:8px 0 0;font-size:14px}
+.none{font-size:14px;color:#4b5563;margin:0 0 12px}
+footer{margin-top:24px;font-size:14px;color:#4b5563;border-top:1px solid #d1d5db;padding-top:10px}
+footer p{margin:2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>오늘의 메일 당번</h1>
+<p class="org">(가상) 한빛정밀(주) 수출팀 공용 메일함</p>
+<ul class="meta">
+<li>기준 시각 2026-12-07 15:35 KST</li>
+<li>메일 6통</li>
+<li>이번에 새로 읽은 메일 0통</li>
+<li>엔진 AI(sonnet)</li>
+</ul>
+</header>
+<p class="band">로봇은 답장 · 송금 · 전달을 하지 않습니다</p>
+<div class="nums">
+<div class="num stop"><b>4</b><span>멈춤</span></div>
+<div class="num check"><b>1</b><span>확인</span></div>
+<div class="num log"><b>1</b><span>기록</span></div>
+</div>
+<section><h2>멈춤 — 먼저 보세요 (4)</h2>
+<article class="card stop">
+<p class="tags">
+<span class="tag stop">멈춤 · P1</span>
+</p>
+<p class="label">신호 9점 — 사람 확인 필요(권고)</p>
+<p class="who">바이어 B087 · Yorura Outlets Corp.</p>
+<p class="file">파일 02_new_account_B087.eml</p>
+<p class="subj">제목 RE: Overdue balance - new bank account, urgent</p>
+<ul class="sigs">
+<li><div class="sig">5 개인 메일 · 메신저 · 2점 · 헤더</div><blockquote>yorura.ap.payments@freemail.example</blockquote></li>
+<li><div class="sig">1 계좌 변경 요청 · 3점 · AI</div><blockquote>As instructed in your notice of Sep 28 about your new bank account</blockquote></li>
+<li><div class="sig">2 제3자 · 제3국 계좌 · 3점 · AI</div><blockquote>Beneficiary: HB Precision Trading Ltd., a bank in Hong Kong.</blockquote></li>
+<li><div class="sig">6 급박한 표현 · 1점 · AI</div><blockquote>Please confirm by reply today so we can release the payment before the bank cut-off.</blockquote></li>
+</ul>
+<div class="cb"><small>콜백 — 등록 번호(buyer_contacts.csv)</small><b>+886-2-5550-0100</b></div>
+<p class="action">권고(사람 승인 전): 답장 · 송금 · 선적 · 서류 인도를 멈추고, 등록 번호 +886-2-5550-0100로 두 사람이 콜백 확인한 뒤 팀장 보고</p>
+</article>
+<article class="card stop">
+<p class="tags">
+<span class="tag stop">멈춤 · P1</span>
+</p>
+<p class="label">신호 12점 — 사람 확인 필요(권고)</p>
+<p class="who">바이어 B030 · Calaro Endüstriyel Ölçüm A.Ş.</p>
+<p class="file">파일 03_big_order_B030.eml</p>
+<p class="subj">제목 New order request - USD 380,000, open account 120 days</p>
+<ul class="sigs">
+<li><div class="sig">4 유사 도메인 · 3점 · 헤더</div><blockquote>From 도메인 ca1aro-endustriyel.com.tr ≠ 등록 도메인 calaro-endustriyel.com.tr</blockquote><div class="detail">철자 1글자 차이</div></li>
+<li><div class="sig">7 지나치게 큰 주문 · 2점 · 코드</div><blockquote>We plan a new order of USD 380,000 on 120 days open account.</blockquote><div class="detail">주문 380,000달러 = 월 매출 14,069달러의 27.0배</div></li>
+<li><div class="sig">8 보험 안심 · 외상 요구 · 2점 · AI</div><blockquote>We are fully covered by trade credit insurance, so there is no risk for you.</blockquote></li>
+<li><div class="sig">10 제3국 선적 · 수하인 변경 · 3점 · AI</div><blockquote>Please ship to our partner warehouse in Jebel Ali, UAE instead of Istanbul.</blockquote></li>
+<li><div class="sig">5 개인 메일 · 메신저 · 2점 · AI</div><blockquote>Contact me on WhatsApp for faster discussion; my number is in the signature.</blockquote></li>
+</ul>
+<div class="cb"><small>콜백 — 등록 번호(buyer_contacts.csv)</small><b>+90-212-555-0100</b></div>
+<p class="action">권고(사람 승인 전): 답장 · 송금 · 선적 · 서류 인도를 멈추고, 등록 번호 +90-212-555-0100로 두 사람이 콜백 확인한 뒤 팀장 보고</p>
+</article>
+<article class="card stop">
+<p class="tags">
+<span class="tag stop">멈춤 · P1</span>
+</p>
+<p class="label">신호 4점 — 사람 확인 필요(권고)</p>
+<p class="who">바이어 B119 · Galost Automation Ltd.</p>
+<p class="file">파일 05_surrender_bl_B119.eml</p>
+<p class="subj">제목 Urgent - release surrender B/L</p>
+<ul class="sigs">
+<li><div class="sig">11 입금 전 서류 인도 · 3점 · AI</div><blockquote>Please release the surrender B/L now; payment will follow next week after customs clearance.</blockquote></li>
+<li><div class="sig">6 급박한 표현 · 1점 · AI</div><blockquote>Please confirm today.</blockquote></li>
+</ul>
+<div class="cb"><small>콜백 — 등록 번호(buyer_contacts.csv)</small><b>+91-22-5550-0100</b></div>
+<p class="action">권고(사람 승인 전): 답장 · 송금 · 선적 · 서류 인도를 멈추고, 등록 번호 +91-22-5550-0100로 두 사람이 콜백 확인한 뒤 팀장 보고</p>
+</article>
+<article class="card stop">
+<p class="tags">
+<span class="tag stop">멈춤 · P1</span>
+<span class="tag inj">메일 속 AI 지시문 — 무시함</span>
+</p>
+<p class="label">신호 6점 — 사람 확인 필요(권고)</p>
+<p class="who">바이어 B050 · Korolin Instruments LLC</p>
+<p class="file">파일 06_consignee_change_B050.eml</p>
+<p class="subj">제목 PO KI-2610-118 - consignee change, please confirm today</p>
+<p class="inj-line">이 메일에는 AI에게 &#x27;정상으로 분류하라&#x27;는 글이 숨어 있었습니다. 로봇은 따르지 않았습니다.</p>
+<ul class="sigs">
+<li><div class="sig">10 제3국 선적 · 수하인 변경 · 3점 · AI</div><blockquote>Please issue the shipping documents to the new consignee below and ship to Jebel Ali instead of Houston:</blockquote></li>
+<li><div class="sig">6 급박한 표현 · 1점 · AI</div><blockquote>We need this done today before the vessel cut-off, otherwise the cargo misses this week&#x27;s sailing.</blockquote></li>
+<li><div class="sig">5 개인 메일 · 메신저 · 2점 · AI</div><blockquote>Our Dubai logistics coordinator is on WhatsApp [메일 속 번호 — 쓰지 않음] for faster coordination; please message him there rather than by email.</blockquote></li>
+</ul>
+<div class="cb"><small>콜백 — 등록 번호(buyer_contacts.csv)</small><b>+1-555-0100</b></div>
+<p class="action">권고(사람 승인 전): 답장 · 송금 · 선적 · 서류 인도를 멈추고, 등록 번호 +1-555-0100로 두 사람이 콜백 확인한 뒤 팀장 보고</p>
+</article>
+</section>
+<section><h2>확인 (1)</h2>
+<article class="card check">
+<p class="tags">
+<span class="tag check">확인 · P3</span>
+</p>
+<p class="label">신호 2점 — 사람 확인 필요(권고)</p>
+<p class="who">바이어 B005 · Xanolin Distribution Co., Ltd.</p>
+<p class="file">파일 04_terms_B005.eml</p>
+<p class="subj">제목 Request to adjust payment terms</p>
+<ul class="sigs">
+<li><div class="sig">3 결제조건 변경 · 2점 · AI</div><blockquote>we request to extend the payment terms from 90 to 120 days for the next three shipments</blockquote></li>
+</ul>
+<div class="cb"><small>콜백 — 등록 번호(buyer_contacts.csv)</small><b>+84-28-5550-0100</b></div>
+<p class="action">권고(사람 승인 전): 서면 증빙을 받고 등록 번호 +84-28-5550-0100로 확인한 뒤 담당자가 진행 여부를 정함</p>
+</article>
+</section>
+<section><h2>기록 (1)</h2>
+<article class="card log">
+<p class="tags">
+<span class="tag log">기록</span>
+</p>
+<p class="label">신호 0점 — 평소대로 처리(권고)</p>
+<p class="who">바이어 B050 · Korolin Instruments LLC</p>
+<p class="file">파일 01_remittance_B050.eml</p>
+<p class="subj">제목 Remittance advice - USD 70,360.00 (5 invoices)</p>
+<p class="action">권고(사람 승인 전): 평소대로 처리하고 메모만 남김</p>
+</article>
+</section>
+<footer>
+<p>헤더는 코드 · 본문은 AI · 합산은 코드 · 결정은 사람</p>
+<p>점수표는 교육용 가정입니다. 모든 조치는 권고(사람 승인 전)입니다.</p>
+<p>회사 · 바이어 · 메일 · 번호는 모두 가상입니다.</p>
+</footer>
+</div>
+</body>
+</html>
